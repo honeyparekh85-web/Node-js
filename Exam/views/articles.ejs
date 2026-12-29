@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="page-intro container">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> THE CAMPUS JOURNAL</p>
+  <div class="intro-row"><div><h1><%= search ? 'Stories that match.' : 'Stories, gathered.' %></h1><p>Thoughts, discoveries, and moments from around campus.</p></div><% if (currentUser) { %><a class="btn btn-forest" href="/articles/new">Write a story <span aria-hidden="true">↗</span></a><% } %></div>
+  <form class="search-form" action="/articles" method="get" role="search">
+    <label class="visually-hidden" for="story-search">Search stories</label><input id="story-search" name="q" type="search" maxlength="80" placeholder="Search a title or a thought…" value="<%= search %>">
+    <button class="btn btn-forest" type="submit">Search</button>
+    <% if (search) { %><a class="search-clear" href="/articles">Clear</a><% } %>
+  </form>
+</section>
+<section class="container article-index">
+  <% if (articles.length) { %><div class="story-list"><% articles.forEach((article, index) => { %><%- include('partials/article-card', { article, index: index + 1 }) %><% }) %></div>
+  <% } else { %><div class="empty-state"><span class="empty-stamp">CJ / 01</span><h2><%= search ? 'No stories found.' : 'The page is still blank.' %></h2><p><%= search ? 'Try another word or clear your search to see every story.' : 'Come back soon, or be the first to add a voice to the journal.' %></p><% if (!search && currentUser) { %><a class="btn btn-forest" href="/articles/new">Write the first story</a><% } %></div><% } %>
+</section>
+<%- include('partials/footer') %>

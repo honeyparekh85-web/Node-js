@@ -1,0 +1,14 @@
+<%- include('partials/start') %>
+<section class="admin-panel">
+  <div class="panel-heading"><div><p class="eyebrow">COMMUNITY ROSTER</p><h2>Members <span class="record-count"><%= users.length %></span></h2></div>
+    <form class="admin-search" action="/admin/users" method="get"><label class="visually-hidden" for="member-search">Search members</label><input id="member-search" name="q" value="<%= search %>" type="search" maxlength="80" placeholder="Find a member"><button type="submit" class="btn-admin">Search</button></form>
+  </div>
+  <% if (users.length) { %><div class="table-responsive"><table class="table admin-table"><thead><tr><th>MEMBER</th><th>ROLE</th><th>JOINED</th><th>UPDATE ROLE</th><th></th></tr></thead><tbody>
+    <% users.forEach((user) => { %><tr><td><div class="member-cell"><span class="admin-avatar"><%= user.username.slice(0, 1).toUpperCase() %></span><span><strong class="table-title"><%= user.username %></strong><small><%= user.email %></small></span></div></td><td><span class="role-badge <%= user.role === 'admin' ? 'role-admin' : '' %>"><%= user.role %></span></td><td><%= formatDate(user.createdAt) %></td><td>
+      <% if (String(user._id) === String(currentUser._id)) { %><span class="current-account">You</span><% } else { %>
+        <form class="role-form" action="/admin/users/<%= user._id %>/role" method="post"><label class="visually-hidden" for="role-<%= user._id %>">Role for <%= user.username %></label><select id="role-<%= user._id %>" name="role" aria-label="Role for <%= user.username %>"><option value="user" <%= user.role === 'user' ? 'selected' : '' %>>Member</option><option value="admin" <%= user.role === 'admin' ? 'selected' : '' %>>Admin</option></select><button class="table-action" type="submit">Save</button></form>
+      <% } %>
+      </td><td><% if (String(user._id) !== String(currentUser._id)) { %><form action="/admin/users/<%= user._id %>/delete" method="post" data-confirm="Delete this account and all of their content?"><button class="table-danger" type="submit">Remove</button></form><% } %></td></tr><% }) %>
+  </tbody></table></div><% } else { %><div class="admin-empty"><%= search ? 'No members match that search.' : 'No members have joined yet.' %></div><% } %>
+</section>
+<%- include('partials/end') %>

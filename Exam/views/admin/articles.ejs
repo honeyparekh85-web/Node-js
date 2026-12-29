@@ -1,0 +1,8 @@
+<%- include('partials/start') %>
+<section class="admin-panel">
+  <div class="panel-heading"><div><p class="eyebrow">ALL PUBLISHED WRITING</p><h2>Articles <span class="record-count"><%= articles.length %></span></h2></div><a class="btn-admin btn-admin-primary" href="/admin/articles/new">＋ New article</a></div>
+  <% if (articles.length) { %><div class="table-responsive"><table class="table admin-table"><thead><tr><th>ARTICLE</th><th>AUTHOR</th><th>DATE</th><th>ACTIONS</th></tr></thead><tbody>
+    <% articles.forEach((article) => { %><tr><td><a class="table-title" href="/articles/<%= article._id %>"><%= article.title %></a><small class="table-subtext"><%= article.content.replace(/\s+/g, ' ').slice(0, 100) %><%= article.content.length > 100 ? '…' : '' %></small></td><td><%= article.author ? article.author.username : 'Former member' %></td><td><%= formatDate(article.createdAt) %></td><td><div class="table-actions"><a class="table-action" href="/admin/articles/<%= article._id %>/edit">Edit</a><form action="/admin/articles/<%= article._id %>/delete" method="post" data-confirm="Delete this story and every comment on it?"><button class="table-danger" type="submit">Delete</button></form></div></td></tr><% }) %>
+  </tbody></table></div><% } else { %><div class="admin-empty"><h3>A blank page, full of potential.</h3><p>Publish the first article for your journal.</p><a class="btn-admin btn-admin-primary" href="/admin/articles/new">Create article</a></div><% } %>
+</section>
+<%- include('partials/end') %>

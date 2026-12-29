@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<section class="form-page container">
+  <div class="form-intro"><p class="eyebrow"><span class="eyebrow-dot"></span> THE WRITING DESK</p><h1><%= article ? 'Shape the story.' : 'Put it into words.' %></h1><p>A good story can begin anywhere. Give it a title, then let it find its way.</p></div>
+  <form class="editor-form" action="<%= article ? currentPath : (currentPath.startsWith('/admin') ? '/admin/articles' : '/articles') %>" method="post">
+    <% if (error) { %><div class="alert alert-warning" role="alert"><%= error %></div><% } %>
+    <div class="mb-4"><label for="title" class="form-label">Story title</label><input class="form-control form-control-lg editorial-input" type="text" id="title" name="title" required minlength="3" maxlength="120" value="<%= article ? article.title : '' %>" placeholder="A title that opens a door…"><div class="form-hint">3–120 characters</div></div>
+    <div class="mb-4"><label for="content" class="form-label">Your story</label><textarea class="form-control editorial-textarea" id="content" name="content" rows="14" required minlength="20" maxlength="20000" data-count="content-count" placeholder="Start anywhere. What did you notice? What do you wish someone had told you?"><%= article ? article.content : '' %></textarea><div class="form-hint form-hint-end"><span>20–20,000 characters</span><span id="content-count" aria-live="polite"></span></div></div>
+    <div class="editor-footer"><a class="text-link" href="<%= article ? '/articles/' + article._id : (currentPath.startsWith('/admin') ? '/admin/articles' : '/articles') %>">Cancel</a><button type="submit" class="btn btn-forest"><%= article ? 'Save changes' : 'Publish story' %> <span aria-hidden="true">↗</span></button></div>
+  </form>
+</section>
+<%- include('partials/footer') %>

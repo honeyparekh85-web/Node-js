@@ -1,0 +1,16 @@
+<%- include('../../partials/header') %>
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="/admin"><span class="admin-brand-mark">CJ</span><span>Campus Journal<small>ADMIN STUDIO</small></span></a>
+    <p class="admin-side-label">WORKSPACE</p>
+    <nav class="admin-side-nav" aria-label="Administration">
+      <a class="<%= currentPath === '/admin' ? 'active' : '' %>" href="/admin"><span>◫</span> Overview</a>
+      <a class="<%= currentPath.startsWith('/admin/articles') ? 'active' : '' %>" href="/admin/articles"><span>▤</span> Articles</a>
+      <a class="<%= currentPath.startsWith('/admin/comments') ? 'active' : '' %>" href="/admin/comments"><span>☷</span> Comments</a>
+      <a class="<%= currentPath.startsWith('/admin/users') ? 'active' : '' %>" href="/admin/users"><span>♧</span> Members</a>
+    </nav>
+    <div class="admin-side-bottom"><a href="/" class="admin-back-link">↖ &nbsp;View journal</a><p>ADMIN ACCESS<br><strong><%= currentUser.username %></strong></p></div>
+  </aside>
+  <section class="admin-main">
+    <header class="admin-topbar"><div><p>ADMIN STUDIO <span>/</span> <%= title.toUpperCase() %></p><h1><%= title %></h1></div><a class="admin-view-link" href="/">View journal <span aria-hidden="true">↗</span></a></header>
+    <div class="admin-content">

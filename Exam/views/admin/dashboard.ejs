@@ -1,0 +1,18 @@
+<%- include('partials/start') %>
+<p class="admin-welcome">A quick look at the conversations happening around campus.</p>
+<section class="stats-grid" aria-label="Journal statistics">
+  <article class="stat-panel"><span class="stat-icon">♧</span><span class="stat-label">MEMBERS</span><strong><%= stats.users %></strong><a href="/admin/users">View members →</a></article>
+  <article class="stat-panel stat-accent"><span class="stat-icon">▤</span><span class="stat-label">ARTICLES</span><strong><%= stats.articles %></strong><a href="/admin/articles">Manage articles →</a></article>
+  <article class="stat-panel"><span class="stat-icon">☷</span><span class="stat-label">COMMENTS</span><strong><%= stats.comments %></strong><a href="/admin/comments">Review comments →</a></article>
+</section>
+<section class="admin-panel">
+  <div class="panel-heading"><div><p class="eyebrow">RECENTLY PUBLISHED</p><h2>Latest articles</h2></div><a class="admin-link" href="/admin/articles">All articles ↗</a></div>
+  <% if (recentArticles.length) { %><div class="table-responsive"><table class="table admin-table"><thead><tr><th>ARTICLE</th><th>AUTHOR</th><th>PUBLISHED</th><th></th></tr></thead><tbody>
+    <% recentArticles.forEach((article) => { %><tr><td><a class="table-title" href="/articles/<%= article._id %>"><%= article.title %></a></td><td><%= article.author ? article.author.username : 'Former member' %></td><td><%= formatDate(article.createdAt) %></td><td><a class="table-action" href="/admin/articles/<%= article._id %>/edit">Edit</a></td></tr><% }) %>
+  </tbody></table></div><% } else { %><div class="admin-empty">No articles yet. The journal is ready for its first story.</div><% } %>
+</section>
+<section class="admin-panel">
+  <div class="panel-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Recent comments</h2></div><a class="admin-link" href="/admin/comments">Moderate all ↗</a></div>
+  <% if (recentComments.length) { %><div class="recent-comment-list"><% recentComments.forEach((comment) => { %><div class="recent-comment"><span class="admin-avatar"><%= comment.author ? comment.author.username.slice(0, 1).toUpperCase() : '·' %></span><div><strong><%= comment.author ? comment.author.username : 'Former member' %></strong><span> on <%= comment.article ? comment.article.title : 'a removed article' %></span><p><%= comment.text.length > 150 ? comment.text.slice(0, 150) + '…' : comment.text %></p></div></div><% }) %></div><% } else { %><div class="admin-empty">No comments have been posted yet.</div><% } %>
+</section>
+<%- include('partials/end') %>

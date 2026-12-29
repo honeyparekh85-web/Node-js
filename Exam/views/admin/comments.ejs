@@ -1,0 +1,8 @@
+<%- include('partials/start') %>
+<section class="admin-panel">
+  <div class="panel-heading"><div><p class="eyebrow">COMMUNITY CONVERSATION</p><h2>Comments <span class="record-count"><%= comments.length %></span></h2></div></div>
+  <% if (comments.length) { %><div class="table-responsive"><table class="table admin-table"><thead><tr><th>COMMENT</th><th>AUTHOR</th><th>ON ARTICLE</th><th>DATE</th><th></th></tr></thead><tbody>
+    <% comments.forEach((comment) => { %><tr><td class="comment-cell"><%= comment.text %></td><td><%= comment.author ? comment.author.username : 'Former member' %></td><td><% if (comment.article) { %><a class="table-title" href="/articles/<%= comment.article._id %>"><%= comment.article.title %></a><% } else { %><span class="muted-cell">Article removed</span><% } %></td><td><%= formatDate(comment.createdAt) %></td><td><form action="/admin/comments/<%= comment._id %>/delete" method="post" data-confirm="Remove this comment?"><button class="table-danger" type="submit">Remove</button></form></td></tr><% }) %>
+  </tbody></table></div><% } else { %><div class="admin-empty">No comments to moderate right now.</div><% } %>
+</section>
+<%- include('partials/end') %>

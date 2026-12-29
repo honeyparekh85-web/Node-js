@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<section class="page-intro container">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR DESK</p>
+  <div class="intro-row"><div><h1>My writing.</h1><p>A quiet place for everything you have put into words.</p></div><a class="btn btn-forest" href="/articles/new">New story <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="container article-index">
+  <% if (articles.length) { %><div class="story-list"><% articles.forEach((article, index) => { %><article class="story-row my-story-row">
+    <div class="story-index"><%= String(index + 1).padStart(2, '0') %></div><div class="story-copy"><div class="story-meta"><span>YOUR STORY</span><i></i><time><%= formatDate(article.createdAt) %></time></div><h3><a href="/articles/<%= article._id %>"><%= article.title %></a></h3><p><%= article.content.replace(/\s+/g, ' ').slice(0, 145) %>…</p><div class="my-story-actions"><a class="text-link" href="/articles/<%= article._id %>">Open story ↗</a><a class="text-link" href="/articles/<%= article._id %>/edit">Edit</a><form action="/articles/<%= article._id %>/delete" method="post" data-confirm="Delete this story and its comments?"><button class="text-button" type="submit">Delete</button></form></div></div>
+  </article><% }) %></div><% } else { %><div class="empty-state"><span class="empty-stamp">YOUR NOTES</span><h2>Start with one good sentence.</h2><p>Your stories will live here. Draft, revise, and share whenever you are ready.</p><a class="btn btn-forest" href="/articles/new">Write a story <span aria-hidden="true">↗</span></a></div><% } %>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="auth-wrap container">
+  <div class="auth-aside"><p class="eyebrow">MAKE YOURSELF AT HOME</p><h1>A campus is a thousand stories, not just one.</h1><p>Bring your perspective to the page. Read along, leave thoughtful comments, and share what matters to you.</p><span class="auth-stamp">CJ<br><small>VOL. 01</small></span></div>
+  <div class="auth-panel"><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR FIRST PAGE STARTS HERE</p><h2>Join in.</h2><p class="auth-description">A name and an email are all it takes to begin.</p>
+    <% if (error) { %><div class="alert alert-warning" role="alert"><%= error %></div><% } %>
+    <form action="/register" method="post">
+      <div class="mb-3"><label for="username" class="form-label">Display name</label><input class="form-control editorial-input" id="username" name="username" type="text" minlength="2" maxlength="30" autocomplete="nickname" required></div>
+      <div class="mb-3"><label for="email" class="form-label">Email address</label><input class="form-control editorial-input" id="email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+      <div class="mb-4"><label for="password" class="form-label">Password <span class="label-note">8 characters minimum</span></label><input class="form-control editorial-input" id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
+      <button class="btn btn-forest w-100" type="submit">Create my account <span aria-hidden="true">↗</span></button>
+    </form>
+    <p class="auth-switch">Already part of it? <a href="/login">Sign in</a></p>
+  </div>
+</section>
+<%- include('partials/footer') %>

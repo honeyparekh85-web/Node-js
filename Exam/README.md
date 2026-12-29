@@ -1,31 +1,24 @@
 # Campus Journal
 
-A server-rendered Blog Management System built with Express, EJS, MongoDB, and Mongoose. Members can publish articles and join comment conversations; administrators have a separate workspace for managing members, articles, and comments.
+A simple blog app built with Node.js, Express, EJS, and MongoDB.
 
-## Requirements
+Users can write articles and comments. Admins can manage users, articles, and comments.
 
-- Node.js 18 or newer
-- MongoDB Community Server running locally, or a MongoDB connection URI
+## Run it
 
-## Install and run
-
-1. Open a terminal in this `Exam` folder and install dependencies:
+1. Install [Node.js](https://nodejs.org/) and start MongoDB.
+2. In this folder, install the packages:
 
    ```sh
    npm install
    ```
 
-2. Copy `.env.example` to `.env`. Set `MONGODB_URI` and replace `JWT_SECRET` with a random value of at least 32 characters. Keep `.env` private; it is ignored by Git.
-
-3. Start MongoDB. For a local installation, the example URI is `mongodb://127.0.0.1:27017/campus_journal`.
-
-4. Create an administrator by setting `ADMIN_USERNAME`, `ADMIN_EMAIL`, and a private `ADMIN_PASSWORD` (12–128 characters) in `.env`, then run:
+3. Copy `.env.example` to `.env`. Set your MongoDB address and a private `JWT_SECRET` with at least 32 characters.
+4. To create an admin, set `ADMIN_USERNAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `.env`, then run:
 
    ```sh
    npm run seed:admin
    ```
-
-   The seed script creates a new administrator only. It refuses to modify an existing account or use incomplete credentials. Remove the seed password from `.env` after the one-time setup if you prefer.
 
 5. Start the website:
 
@@ -33,23 +26,19 @@ A server-rendered Blog Management System built with Express, EJS, MongoDB, and M
    npm start
    ```
 
-   Visit `http://localhost:3000`. For development with automatic restarts, use `npm run dev`.
+6. Visit `http://localhost:3000`. Sign in at `/login`; admins go to `/admin`.
 
-For production, set `NODE_ENV=production` (which enables secure cookies), use HTTPS, use a unique strong `JWT_SECRET`, and restrict database network access.
+## Main pages
 
-## Areas and routes
+- `/` — Home
+- `/articles` — Browse articles
+- `/my/articles` — Your articles
+- `/articles/new` — Write an article
+- `/register` — Create an account
+- `/admin` — Admin dashboard
 
-- Public: `/`, `/articles`, `/articles/:id`, `/login`, `/register`
-- Member: `/my/articles`, `/articles/new`, `/articles/:id/edit`; story and comment actions are limited to their owners
-- Admin: `/admin`, `/admin/users`, `/admin/articles`, `/admin/comments`
-
-Public registration always creates a regular member. Admin permissions are reloaded from MongoDB for each request. The session JWT is stored in an HTTP-only, SameSite=Lax cookie. User passwords are hashed with bcrypt; password hashes are excluded from normal queries and JSON output.
-
-## Checks
+## Tests
 
 ```sh
 npm test
-npm run check
 ```
-
-The focused unit tests cover account and article input validation. The app’s database-backed pages and seed process require a reachable MongoDB instance; no live integration check is included.
